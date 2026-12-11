@@ -7,9 +7,9 @@
   "codeRepository": "https://github.com/SamuelBrudner/lab_archives_mcp",
   "issueTracker": "https://github.com/SamuelBrudner/lab_archives_mcp/issues",
   "license": "https://spdx.org/licenses/MIT",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "datePublished": "2026-05-27",
-  "dateModified": "2026-05-27",
+  "dateModified": "2026-12-11",
   "programmingLanguage": [
     {
       "@type": "ComputerLanguage",

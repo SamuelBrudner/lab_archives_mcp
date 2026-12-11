@@ -7,10 +7,11 @@ import tomllib
 from pathlib import Path
 
 import yaml
+from packaging.version import Version
 
 
 def test_release_metadata_files_distinguish_source_tree_and_jors_archive() -> None:
-    """Enforce consistent citation policy: preferred-citation tracks the current version."""
+    """Check source versions and published citations against their respective metadata."""
 
     repo_root = Path(__file__).resolve().parents[2]
     pyproject = tomllib.loads((repo_root / "pyproject.toml").read_text())
@@ -33,12 +34,10 @@ def test_release_metadata_files_distinguish_source_tree_and_jors_archive() -> No
     assert concept_doi_url in codemeta["relatedLink"]
     assert archived_doi_url in codemeta["relatedLink"]
 
-    # preferred-citation tracks the current JORS resubmission archive version
-    assert archived["version"] == version
-    assert archived["year"] == 2026
+    assert Version(archived["version"]) <= Version(version)
 
     assert f"[![DOI](https://zenodo.org/badge/DOI/{concept_doi}.svg)]({concept_doi_url})" in readme
-    assert f"JORS resubmission archive: `v{version}`" in readme
+    assert f"Latest archived release: `v{archived['version']}`" in readme
     assert f"year = {{{archived['year']}}}" in readme
     assert f"doi = {{{archived['doi']}}}" in readme
     assert f"url = {{{archived_doi_url}}}" in readme

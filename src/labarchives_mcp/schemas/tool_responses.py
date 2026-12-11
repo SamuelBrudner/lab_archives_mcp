@@ -3,7 +3,9 @@
 from typing import Literal, TypeAlias
 
 from pydantic import JsonValue
-from typing_extensions import NotRequired, Required, TypedDict
+
+# Pydantic requires typing_extensions.TypedDict on Python 3.11.
+from typing_extensions import NotRequired, Required, TypedDict  # noqa: UP035
 
 JsonScalar: TypeAlias = str | int | float | bool | None
 JsonObject: TypeAlias = dict[str, JsonValue]

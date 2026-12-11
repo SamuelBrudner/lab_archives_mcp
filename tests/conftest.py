@@ -12,6 +12,9 @@ import os
 import sys
 from pathlib import Path
 
+# The JORS acceptance suite has its own configuration and runs explicitly.
+collect_ignore = ["review"]
+
 # Ensure src directory is in path for imports
 repo_root = Path(__file__).parent.parent
 src_path = repo_root / "src"

@@ -8,8 +8,8 @@ from pathlib import Path
 
 import pytest
 
-from cli.main import _run_cli
 from labarchives_mcp import __main__ as package_main
+from labarchives_mcp.cli.main import _run_cli
 from labarchives_mcp.linked_data import (
     MissingLinkedDataDependencyError,
     export_project_jsonld,

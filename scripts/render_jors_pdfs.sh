@@ -1,46 +1,29 @@
 #!/usr/bin/env bash
 # Render the three JORS submission documents to PDF.
 #
-# Two-pass workaround for a Typst rendering bug where citeproc-formatted
-# inline citations come out as empty parens "()". The first pass resolves
-# @-citations to plain "(Author Year)" markdown; the second pass renders
-# that markdown to PDF via Typst. See bead lab_archives_mcp for context.
-#
-# Requires: pandoc (>= 3.0), typst.
-# Output:   jors_metapaper.pdf, jors_cover_letter.pdf,
-#           jors_response_to_reviewers.pdf in the repo root.
+# Usage: bash scripts/render_jors_pdfs.sh [output-directory]
+# Requires Pandoc with Typst support and Typst. PDFs default to paper/.
 
 set -euo pipefail
 
-cd "$(dirname "$0")/.."
+paper_dir=$(cd -- "$(dirname -- "$0")/../paper" && pwd)
+output_dir=${1:-"$paper_dir"}
+mkdir -p -- "$output_dir"
+output_dir=$(cd -- "$output_dir" && pwd)
+cd -- "$paper_dir"
 
-FONT="Helvetica"
-TMP_META=$(mktemp -t jors_metapaper.XXXXXX.md)
-TMP_RESP=$(mktemp -t jors_response.XXXXXX.md)
-trap 'rm -f "$TMP_META" "$TMP_RESP"' EXIT
+# Keep literal JSON escapes and straight quotes in the abstract example.
+markdown=markdown-raw_tex-smart
+pdf_options=(--from="$markdown" --pdf-engine=typst -V 'mainfont=Libertinus Serif')
 
-# Strip <URL> autolinks from a markdown file in place.
-# Typst's PDF renderer drops <https://...> autolinks entirely, so we
-# convert them to bare URLs which Typst renders as plain text. This
-# matters for bibliography URLs that citeproc emits as autolinks.
-strip_autolinks() {
-  local file="$1"
-  # macOS sed: -i '' for in-place, BRE syntax
-  sed -i '' -E 's#<(https?://[^>]+)>#\1#g' "$file"
-  sed -i '' -E 's#<(mailto:[^>]+)>#\1#g' "$file"
-}
+# Resolve citations in standalone Markdown so the front matter survives.
+# Render citeproc autolinks as visible text for the Typst PDF writer.
+for document in jors_metapaper jors_response_to_reviewers; do
+  pandoc "$document.md" --from="$markdown" --to="$markdown" --standalone \
+    --citeproc --bibliography=paper.bib |
+    sed -E 's#<((https?://|mailto:)[^>]+)>#\1#g' |
+    pandoc "${pdf_options[@]}" -o "$output_dir/$document.pdf"
+done
 
-# Metapaper: citations + bibliography
-pandoc jors_metapaper.md --citeproc --bibliography=paper.bib -t markdown -o "$TMP_META"
-strip_autolinks "$TMP_META"
-pandoc "$TMP_META" --from=markdown --pdf-engine=typst -V mainfont="$FONT" -o jors_metapaper.pdf
-
-# Response to reviewers: citations + bibliography
-pandoc jors_response_to_reviewers.md --citeproc --bibliography=paper.bib -t markdown -o "$TMP_RESP"
-strip_autolinks "$TMP_RESP"
-pandoc "$TMP_RESP" --from=markdown --pdf-engine=typst -V mainfont="$FONT" -o jors_response_to_reviewers.pdf
-
-# Cover letter: no citations
-pandoc jors_cover_letter.md --pdf-engine=typst -V mainfont="$FONT" -o jors_cover_letter.pdf
-
-ls -la jors_metapaper.pdf jors_cover_letter.pdf jors_response_to_reviewers.pdf
+pandoc jors_cover_letter.md "${pdf_options[@]}" -o "$output_dir/jors_cover_letter.pdf"
+printf 'Rendered JORS PDFs in %s\n' "$output_dir"

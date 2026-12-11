@@ -15,8 +15,8 @@ from pathlib import Path
 from types import FrameType
 from typing import Any
 
-from cli.version import __version__
 from labarchives_mcp import mcp_server
+from labarchives_mcp._version import __version__
 from labarchives_mcp.linked_data import (
     SUPPORTED_LINKED_DATA_FORMATS,
     MissingLinkedDataDependencyError,
