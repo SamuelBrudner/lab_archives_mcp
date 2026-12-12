@@ -60,7 +60,8 @@ conf/secrets.yml
 # Vector index build state (changes on each sync)
 data/.last_indexed
 
-# LaTeX build artifacts
+# Manuscript build artifacts
+paper/jors_*.pdf
 jors_metapaper.tex
 jors_metapaper.org
 jors_metapaper.pdf

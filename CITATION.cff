@@ -1,8 +1,8 @@
 cff-version: 1.2.0
-message: "For the JORS resubmission archive (v0.5.1) cite https://doi.org/10.5281/zenodo.20421457. The concept DOI https://doi.org/10.5281/zenodo.17728440 always resolves to the latest version. Earlier archives v0.5.0 (https://doi.org/10.5281/zenodo.20421239) and v0.3.2 (https://doi.org/10.5281/zenodo.17772522) are retained for historical traceability only."
+message: "For the unversioned software record, cite the concept DOI https://doi.org/10.5281/zenodo.17728440. Cite a version-specific DOI to identify a particular archived release."
 type: software
 title: "LabArchives MCP Server: AI Integration for Electronic Lab Notebooks"
-version: 0.5.1
+version: 0.5.2
 identifiers:
   - type: doi
     value: 10.5281/zenodo.17728440
@@ -10,7 +10,6 @@ identifiers:
     value: 10.5281/zenodo.20421457
   - type: doi
     value: 10.5281/zenodo.20421239
-date-released: "2026-05-27"
 authors:
   - family-names: "Brudner"
     given-names: "Samuel N."

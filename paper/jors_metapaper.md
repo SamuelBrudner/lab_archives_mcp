@@ -1,16 +1,18 @@
 ---
 title: Integrating AI Assistants with Electronic Lab Notebooks using the LabArchives Model Context Protocol Server
-authors:
+author:
   - name: Samuel N. Brudner
     orcid: 0000-0002-6043-9328
-    affiliation: 1
-affiliations:
-  - name: Molecular, Cellular, and Developmental Biology, Yale University, USA
-  - index: 1
+    affiliation: Molecular, Cellular, and Developmental Biology, Yale University, USA
+abstract-title: Abstract
 abstract: >-
   AI-assisted workflows hold promise for accelerating scientific work, but assistants can only answer from their model weights and material supplied in the prompt unless they are given authenticated access to the records that specify ongoing experiments, reasoning, protocols, observations, and provenance. In laboratory settings that context typically resides in Electronic Lab Notebooks (ELNs) such as LabArchives, behind platform-specific APIs. lab_archives_mcp is a Python package that exposes LabArchives notebooks, pages, entries, semantic search, project state, and optional write and upload operations as typed Model Context Protocol (MCP) tools. MCP is an open protocol for connecting AI clients to external tools and data sources through structured calls. Example invocation: {"tool":"write_notebook_entry","arguments":{"notebook_id":"NBID-demo","page_title":"QC note","content":"# QC note\n\nCaptured from local revision test.","content_format":"markdown"}}. Abbreviated response: {"page_tree_id":"page-42","entry_id":"entry-7","part_type":"text entry"}. The package keeps authoritative records in LabArchives while adding explicit tool boundaries, local project-state storage, vector-search indexing, and provenance metadata for computational outputs.
 bibliography: paper.bib
+header-includes:
+  - '`#show text.where(weight: "bold"): set text(hyphenate: false)`{=typst}'
 ---
+
+**Keywords:** electronic lab notebook, model context protocol, AI assistants, research data management, semantic search, LabArchives, vector database, Python
 
 # 1. Overview
 
@@ -30,9 +32,7 @@ Open-source ELNs such as eLabFTW provide self-hosted notebook management with a 
 
 `lab_archives_mcp` is organized into six primary components that separate authentication, API access, MCP integration, semantic search, persistent state management, and upload/provenance tracking. These boundaries match the modules in the source tree.
 
-![System architecture showing Assistant, lab_archives_mcp components, and LabArchives API](docs/figures/architecture.png)
-
-**Figure 1.** Component and data-flow architecture of the MCP integration. An MCP client calls the FastMCP server tools, which mediate LabArchives API access, local project-state updates, embedding requests, vector-index writes, and ranked search-result retrieval.
+![Component and data-flow architecture of the MCP integration. An MCP client calls the FastMCP server tools, which mediate LabArchives API access, local project-state updates, embedding requests, vector-index writes, and ranked search-result retrieval.](../docs/figures/architecture.png)
 
 1. **Authentication layer (`auth.py`)**
    - Implements HMAC-SHA512 request signing for the LabArchives REST API [@labarchives].
@@ -47,7 +47,7 @@ Open-source ELNs such as eLabFTW provide self-hosted notebook management with a 
 3. **MCP server (`mcp_server.py`)**
    - Exposes notebook operations as MCP tools using the FastMCP framework [@fastmcp].
    - Publishes tool schemas for MCP clients.
-   - In `v0.5.1`, the FastMCP bootstrap registers 17 user-facing MCP tools plus the `get_onboard_payload` support tool through `tools/registry.py`, 18 total. The user-facing tool surface has five categories: discovery (`list_labarchives_notebooks`, `list_notebook_pages`), reading (`read_notebook_page`), search and indexing (`search_labarchives`, `sync_vector_index`), project state and graph navigation (`create_project`, `list_projects`, `switch_project`, `delete_project`, `log_finding`, `get_current_context`, `get_related_pages`, `trace_provenance`, `suggest_next_steps`, `export_provenance_jsonld`), and write & provenance (`write_notebook_entry`, `upload_to_labarchives`). `write_notebook_entry` writes a rich text entry directly to a LabArchives page, appending to an existing page or creating a page when `page_id` is omitted. `upload_to_labarchives` uploads a file to LabArchives with code provenance metadata, creating a page and storing the file as page text or an attachment. The `get_onboard_payload` support tool returns usage guidance for MCP clients. Setting `LABARCHIVES_ENABLE_UPLOAD=false` disables the two write & provenance tools, leaving 15 user-facing read/search/state tools plus the support tool, 16 total.
+   - The FastMCP bootstrap registers 17 user-facing MCP tools plus the `get_onboard_payload` support tool through `tools/registry.py`, 18 total. The user-facing tool surface has five categories: discovery (`list_labarchives_notebooks`, `list_notebook_pages`), reading (`read_notebook_page`), search and indexing (`search_labarchives`, `sync_vector_index`), project state and graph navigation (`create_project`, `list_projects`, `switch_project`, `delete_project`, `log_finding`, `get_current_context`, `get_related_pages`, `trace_provenance`, `suggest_next_steps`, `export_provenance_jsonld`), and write & provenance (`write_notebook_entry`, `upload_to_labarchives`). `write_notebook_entry` writes a rich text entry directly to a LabArchives page, appending to an existing page or creating a page when `page_id` is omitted. `upload_to_labarchives` uploads a file to LabArchives with code provenance metadata, creating a page and storing the file as page text or an attachment. The `get_onboard_payload` support tool returns usage guidance for MCP clients. Setting `LABARCHIVES_ENABLE_UPLOAD=false` disables the two write & provenance tools, leaving 15 user-facing read/search/state tools plus the support tool, 16 total.
 
 4. **Vector backend (`vector_backend/`)**
    - Implements a configuration-driven pipeline for semantic search.
@@ -108,7 +108,7 @@ The current implemented semantic-search path sends chunk text and query text to 
 
 # 3. Quality Control
 
-The automated test suite covers authentication, notebook navigation, upload validation, state persistence, graph traversal, pagination, linked-data export, CLI behavior, and vector-backend components, including Hypothesis-based property checks for chunking behavior [@hypothesis]. The local revision run `./conda_envs/test-env/bin/pytest -q -m "not integration" --cov=src --cov-report=term --cov-report=xml` completed with 262 passing tests, one skipped test (the `rdflib`-gated linked-data round-trip case), six deselected integration tests, and 81% total line coverage. The repository uses `pytest-cov` in local and CI runs, writes `coverage.xml`, and exposes current main-branch coverage through the Codecov badge in the README.
+The automated test suite covers authentication, notebook navigation, upload validation, state persistence, graph traversal, pagination, linked-data export, CLI behavior, and vector-backend components, including Hypothesis-based property checks for chunking behavior [@hypothesis]. The local revision run with Python 3.11, `python -m pytest -q -m "not integration" --cov-report=term`, completed with 263 passing tests, one skipped test (the `rdflib`-gated linked-data round-trip case), six deselected integration tests, and 81% total line coverage. The repository uses `pytest-cov` in local and CI runs and exposes main-branch coverage through the Codecov badge in the README. A separate CI job installs the built wheel in a clean environment and checks the CLI, MCP initialization and tool schemas, and pytest-asyncio startup.
 
 The integration suite is credential-gated rather than fixture-recorded. The six tests in `tests/integration/vector_backend/test_pinecone_smoke.py` exercise live Pinecone health checks, statistics retrieval, single-chunk upsert, empty-upsert failure, vector search, and deletion against the configured `labarchives-semantic-search` index when `PINECONE_API_KEY` is set. In this revision environment, the integration marker was skipped because `PINECONE_API_KEY` was not configured. LabArchives API behavior is covered by unit and specification tests with local XML payloads and test doubles; live LabArchives checks require local credentials and are not run by default in CI.
 
@@ -128,7 +128,7 @@ End-to-end tool latency on network-bound calls (notebook listing, page reading, 
 - **Source code repository**
   - Public Git repository: https://github.com/SamuelBrudner/lab_archives_mcp
   - Default development branch: `main`
-  - Current source-tree version: `0.5.1` (2026-05-27)
+  - Current source-tree version: `0.5.2`
 
 - **Archived JORS resubmission version**
   - Zenodo version DOI: https://doi.org/10.5281/zenodo.20421457

@@ -5,12 +5,12 @@ from __future__ import annotations
 import asyncio
 import inspect
 from collections.abc import Callable, Coroutine
-from importlib import metadata
 from typing import Any, cast
 
 import httpx
 from loguru import logger
 
+from ._version import __version__
 from .auth import AuthenticationManager, Credentials
 from .eln_client import LabArchivesClient
 from .settings import Settings
@@ -35,18 +35,6 @@ __all__ = [
 ]
 
 
-def _resolve_version() -> str:
-    """Return the installed distribution version or fall back to the project default."""
-
-    try:
-        return metadata.version("labarchives-mcp-pol")
-    except metadata.PackageNotFoundError:
-        return "0.4.0"
-
-
-__version__ = _resolve_version()
-
-
 def _import_fastmcp() -> type[Any]:
     """Import FastMCP lazily so tests can stub the implementation."""
 
@@ -55,11 +43,7 @@ def _import_fastmcp() -> type[Any]:
         return FastMCP
 
     try:
-        import fastmcp
         from fastmcp import FastMCP as FastMCPClass
-
-        # Disable banner for stdio transport compatibility
-        cast(Any, fastmcp.settings).show_cli_banner = False
     except ModuleNotFoundError as exc:  # pragma: no cover - exercised in tests
         raise ImportError(
             "FastMCP is required to run the LabArchives MCP server. Install `fastmcp` to proceed."
@@ -103,7 +87,11 @@ async def run_server(settings: Settings | None = None) -> None:
             validate_graph_task(context),
             name="validate-graph",
         )
-        await server.run_async()
+        # Suppress the banner for this server without changing FastMCP's global settings.
+        if "show_banner" in inspect.signature(server.run_async).parameters:
+            await server.run_async(show_banner=False)
+        else:
+            await server.run_async()
 
 
 def run(main: Callable[[], Coroutine[Any, Any, None]] | None = None) -> None:

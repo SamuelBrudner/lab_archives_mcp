@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Restore MCP server startup when FastMCP builds tool schemas from Pydantic return types.
+- Run the installed console command from the `labarchives_mcp` package and initialize the server from an isolated wheel in CI.
+- Set the pytest-asyncio fixture loop scope so pytest starts with deprecation warnings treated as errors.
+- Restore the JORS PDF front matter, add keywords, and move the paper sources to `paper/`.
+
 ## v0.5.1 (2026-05-27)
 
 ### Docs
