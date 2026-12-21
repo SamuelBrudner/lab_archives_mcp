@@ -656,7 +656,8 @@ See `CONTRIBUTING.md` for versioning, Conventional Commits, and release steps.
 Use this citation policy consistently:
 
 - Software concept DOI: <https://doi.org/10.5281/zenodo.17728440>
-- Latest archived release: `v0.5.1`, version DOI <https://doi.org/10.5281/zenodo.20421457>, Git tag <https://github.com/SamuelBrudner/lab_archives_mcp/releases/tag/v0.5.1>
+- Latest archived release: `v0.5.2`, version DOI <https://doi.org/10.5281/zenodo.25497335>, Git tag <https://github.com/SamuelBrudner/lab_archives_mcp/releases/tag/v0.5.2>
+- Previous v0.5.1 archive: version DOI <https://doi.org/10.5281/zenodo.20421457>
 - Previous v0.5.0 archive (superseded by v0.5.1 for doc-only fixes): version DOI <https://doi.org/10.5281/zenodo.20421239>
 - Original submission archive (historical traceability): `v0.3.2`, version DOI <https://doi.org/10.5281/zenodo.17772522>
 
@@ -687,9 +688,9 @@ If you use this software in your research, please cite:
   author = {Brudner, Samuel N.},
   title = {LabArchives MCP Server: AI Integration for Electronic Lab Notebooks},
   year = {2026},
-  doi = {10.5281/zenodo.20421457},
-  url = {https://doi.org/10.5281/zenodo.20421457},
-  version = {0.5.1}
+  doi = {10.5281/zenodo.25497335},
+  url = {https://doi.org/10.5281/zenodo.25497335},
+  version = {0.5.2}
 }
 ```
 

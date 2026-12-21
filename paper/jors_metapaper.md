@@ -131,10 +131,10 @@ End-to-end tool latency on network-bound calls (notebook listing, page reading, 
   - Current source-tree version: `0.5.2`
 
 - **Archived JORS resubmission version**
-  - Zenodo version DOI: https://doi.org/10.5281/zenodo.20421457
+  - Zenodo version DOI: https://doi.org/10.5281/zenodo.25497335
   - Zenodo concept DOI: https://doi.org/10.5281/zenodo.17728440
-  - Git tag: `v0.5.1`
-  - Archived release date: 2026-05-27
+  - Git tag: `v0.5.2`
+  - Archived release date: 2026-12-21
 
 - **Original submission archive (historical traceability)**
   - Zenodo version DOI: https://doi.org/10.5281/zenodo.17772522
