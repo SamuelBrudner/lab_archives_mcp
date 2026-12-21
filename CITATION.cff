@@ -7,6 +7,8 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.17728440
   - type: doi
+    value: 10.5281/zenodo.25497335
+  - type: doi
     value: 10.5281/zenodo.20421457
   - type: doi
     value: 10.5281/zenodo.20421239
@@ -41,6 +43,6 @@ preferred-citation:
       given-names: "Samuel N."
       orcid: "https://orcid.org/0000-0002-6043-9328"
   year: 2026
-  doi: 10.5281/zenodo.20421457
-  version: 0.5.1
+  doi: 10.5281/zenodo.25497335
+  version: 0.5.2
   repository-code: "https://github.com/SamuelBrudner/lab_archives_mcp"

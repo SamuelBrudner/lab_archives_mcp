@@ -14,7 +14,8 @@ cd -- "$paper_dir"
 
 # Keep literal JSON escapes and straight quotes in the abstract example.
 markdown=markdown-raw_tex-smart
-pdf_options=(--from="$markdown" --pdf-engine=typst -V 'mainfont=Libertinus Serif')
+# Citeproc already renders the references. Native Typst citations add an empty bibliography.
+pdf_options=(--from="$markdown" --to=typst-citations --pdf-engine=typst -V 'mainfont=Libertinus Serif')
 
 # Resolve citations in standalone Markdown so the front matter survives.
 # Render citeproc autolinks as visible text for the Typst PDF writer.

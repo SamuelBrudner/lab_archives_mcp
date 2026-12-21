@@ -8,8 +8,8 @@
   "issueTracker": "https://github.com/SamuelBrudner/lab_archives_mcp/issues",
   "license": "https://spdx.org/licenses/MIT",
   "version": "0.5.2",
-  "datePublished": "2026-05-27",
-  "dateModified": "2026-12-11",
+  "datePublished": "2026-12-21",
+  "dateModified": "2026-12-21",
   "programmingLanguage": [
     {
       "@type": "ComputerLanguage",
@@ -76,6 +76,7 @@
   ],
   "citation": "https://github.com/SamuelBrudner/lab_archives_mcp/blob/main/CITATION.cff",
   "relatedLink": [
+    "https://doi.org/10.5281/zenodo.25497335",
     "https://doi.org/10.5281/zenodo.20421457",
     "https://doi.org/10.5281/zenodo.20421239",
     "https://doi.org/10.5281/zenodo.17728440",

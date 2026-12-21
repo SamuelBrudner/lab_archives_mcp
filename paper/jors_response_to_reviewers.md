@@ -6,7 +6,7 @@
 
 **Title block, abstract, and Figure 1.** We corrected the PDF build so it carries the manuscript metadata through to the rendered paper. Page 1 now shows the title, author, affiliation, complete abstract, and keywords. The duplicate caption beneath Figure 1 was removed. The acceptance tests render the manuscript from source and check the first page and caption count.
 
-**Tagged release and archive.** The v0.5.2 release candidate includes the Pydantic schema fixes and runs FastMCP without setting the removed global banner option. We verified MCP initialization and tool listing from a clean wheel installation. The new public tag and Zenodo DOI are pending. Section 4 of the manuscript will identify the new archive once we verify the published ZIP against the release tag.
+**Release and archive.** Section 4 cites v0.5.2 at https://doi.org/10.5281/zenodo.25497335. This release fixes the startup crash during Pydantic schema generation and removes the obsolete global FastMCP banner setting. We verified the Zenodo ZIP checksum and compared every archived file with the Git tag. We then built a wheel from the ZIP, installed it in a clean environment, and confirmed that the server initialized and listed its tools.
 
 ## Metadata requests
 
